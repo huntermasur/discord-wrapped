@@ -1,0 +1,20 @@
+{
+  "name": "discord-wrapped",
+  "version": "1.0.0",
+  "description": "Generate an interactive Spotify/YearInLoL-style annual Wrapped for any Discord server — including Most Used GIF by Month.",
+  "type": "module",
+  "bin": {
+    "discord-wrapped": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js run",
+    "fetch": "node src/cli.js fetch",
+    "build": "node src/cli.js build",
+    "demo": "node src/cli.js demo",
+    "serve": "node src/cli.js serve"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

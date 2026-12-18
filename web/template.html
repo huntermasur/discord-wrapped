@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><!--TITLE--></title>
+  <style>
+/*__STYLES__*/
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" id="brandHome" title="Back to start">
+        <span class="brand-dot"></span>
+        <span class="brand-title">Discord Wrapped</span>
+      </div>
+      <span class="badge-pill" id="rangeBadge"></span>
+      <span class="badge-pill badge-demo hidden" id="demoBadge">DEMO MODE</span>
+    </div>
+
+    <div class="topbar-center">
+      <div class="mode-switch" role="tablist" aria-label="View mode">
+        <button class="mode-btn active" id="btnModeStory" data-mode="story">▶ Story</button>
+        <button class="mode-btn" id="btnModeDashboard" data-mode="dashboard">⊞ Dashboard</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="member-picker" id="memberPicker">
+        <button class="picker-trigger" id="pickerTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="picker-avatar-wrap" id="pickerAvatar">🌐</span>
+          <span class="picker-label" id="pickerLabel">Entire Server</span>
+          <span class="picker-caret">▾</span>
+        </button>
+        <div class="picker-dropdown hidden" id="pickerDropdown">
+          <div class="picker-search-wrap">
+            <input type="text" id="pickerSearch" placeholder="Search member..." autocomplete="off" />
+          </div>
+          <div class="picker-list" id="pickerList" role="listbox"></div>
+        </div>
+      </div>
+      <button class="btn-icon" id="btnCopySummary" title="Copy Discord Markdown Summary">📋</button>
+    </div>
+  </header>
+
+  <main id="appRoot">
+    <!-- Story Mode View -->
+    <section id="storyView" class="story-shell">
+      <div class="story-progress" id="storyProgress"></div>
+      <div class="story-stage">
+        <button class="story-nav story-prev" id="storyPrev" aria-label="Previous slide">‹</button>
+        <div class="story-card-container" id="storySlideMount"></div>
+        <button class="story-nav story-next" id="storyNext" aria-label="Next slide">›</button>
+      </div>
+      <div class="story-footer">
+        <span id="storyCounter">1 / 11</span>
+        <span class="story-hint">Use ← → keys or click arrows to navigate</span>
+      </div>
+    </section>
+
+    <!-- Full Dashboard View -->
+    <section id="dashboardView" class="dashboard-shell hidden"></section>
+  </main>
+
+  <!-- GIF Month Detail Modal -->
+  <div class="modal-backdrop hidden" id="gifModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="gifModalKicker">MONTHLY GIF BREAKDOWN</div>
+          <h3 id="gifModalTitle">Month</h3>
+        </div>
+        <button class="modal-close" id="gifModalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="gifModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+/*__WRAPPED_DATA__*/
+  </script>
+  <script>
+/*__APP_SCRIPT__*/
+  </script>
+</body>
+</html>

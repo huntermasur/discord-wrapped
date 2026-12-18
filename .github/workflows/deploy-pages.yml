@@ -1,0 +1,84 @@
+name: Deploy Discord Wrapped to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Calendar year to wrap (e.g. 2026). Leave blank for rolling past 365 days."
+        required: false
+        default: ""
+      days:
+        description: "Rolling window in days (used when year is blank)"
+        required: false
+        default: "365"
+      tz:
+        description: "Timezone offset in hours (e.g. -6 for CST, -5 for EST, 0 for UTC)"
+        required: false
+        default: "-6"
+      include_bots:
+        description: "Include bot messages in stats"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate Discord Wrapped
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          EXCLUDE_CHANNEL_IDS: ${{ vars.EXCLUDE_CHANNEL_IDS }}
+          WRAPPED_YEAR: ${{ inputs.year || vars.WRAPPED_YEAR }}
+          TIMEZONE_OFFSET: ${{ inputs.tz || vars.TIMEZONE_OFFSET || '-6' }}
+          INCLUDE_BOTS: ${{ inputs.include_bots || vars.INCLUDE_BOTS || 'false' }}
+        run: |
+          if [ -n "$DISCORD_BOT_TOKEN" ] && [ -n "$DISCORD_GUILD_ID" ]; then
+            echo "Fetching live Discord server history..."
+            DAYS_ARG="${{ inputs.days || '365' }}"
+            node src/cli.js run --days "$DAYS_ARG"
+          elif [ -f "site/index.html" ]; then
+            echo "Using pre-built site/index.html..."
+            mkdir -p output
+            cp site/index.html output/index.html
+          else
+            echo "No DISCORD_BOT_TOKEN / DISCORD_GUILD_ID secrets set yet — building demo Wrapped."
+            npm run demo
+          fi
+          touch output/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
