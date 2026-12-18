@@ -941,6 +941,144 @@ html, body {
   margin-top: 3px;
 }
 
+/* Most Reacted Podium & List */
+.react-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.podium-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.16s;
+  position: relative;
+}
+
+.podium-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.podium-card.rank-1 {
+  background: linear-gradient(180deg, rgba(255, 184, 0, 0.18), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 184, 0, 0.48);
+}
+
+.podium-card.rank-2 {
+  background: linear-gradient(180deg, rgba(192, 204, 224, 0.14), rgba(255, 255, 255, 0.04));
+  border-color: rgba(192, 204, 224, 0.35);
+}
+
+.podium-card.rank-3 {
+  background: linear-gradient(180deg, rgba(255, 122, 69, 0.14), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 122, 69, 0.35);
+}
+
+.podium-medal {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.podium-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 8px;
+}
+
+.podium-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.podium-count {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+.podium-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.podium-sub img {
+  width: 16px;
+  height: 16px;
+}
+
+.react-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.react-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.react-row:hover {
+  background: rgba(88, 101, 242, 0.16);
+  border-color: rgba(88, 101, 242, 0.4);
+}
+
+.react-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.react-row-left img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.react-row-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 860px) {
+  .react-podium {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Archetype Spotlight Card */
 .archetype-spotlight {
   display: flex;

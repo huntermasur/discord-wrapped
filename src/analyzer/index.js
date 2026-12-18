@@ -248,6 +248,7 @@ export function analyzeGuildData(meta, channelDatasets, config) {
     if (!bucket) {
       bucket = createStatsBucket(monthKeys);
       bucket.interactions = new Map(); // otherUserId -> { replies, mentions, total }
+      bucket.receivedReactionEmojis = new Map();
       memberStats.set(userId, bucket);
     }
     return bucket;
@@ -390,6 +391,9 @@ export function analyzeGuildData(meta, channelDatasets, config) {
 
         for (const em of emojisInText) addEmoji(bucket.emojis, em, 1);
         for (const re of reactionEmojis) addEmoji(bucket.emojis, re, re.count);
+        if (bucket === mb) {
+          for (const re of reactionEmojis) addEmoji(mb.receivedReactionEmojis, re, re.count);
+        }
 
         for (const w of meaningfulWords) {
           bucket.words.set(w, (bucket.words.get(w) || 0) + 1);
@@ -633,6 +637,29 @@ export function analyzeGuildData(meta, channelDatasets, config) {
     reactionsReceived: m.reactionsReceived,
     archetype: computeMemberArchetype(m, serverAvg),
   }));
+
+  serverFinal.reactionLeaderboard = [...memberMetricsForAwards]
+    .filter((m) => m.reactionsReceived > 0)
+    .sort((a, b) => b.reactionsReceived - a.reactionsReceived)
+    .slice(0, 25)
+    .map((m, idx) => {
+      const b = memberStats.get(m.id);
+      const topReaction = b?.receivedReactionEmojis
+        ? Array.from(b.receivedReactionEmojis.values()).sort((a, b) => b.count - a.count)[0] || null
+        : null;
+      return {
+        rank: idx + 1,
+        id: m.id,
+        displayName: m.displayName,
+        username: m.username,
+        avatar: m.avatar,
+        reactionsReceived: m.reactionsReceived,
+        share: Number(((m.reactionsReceived / Math.max(1, server.reactionsReceived)) * 100).toFixed(1)),
+        messageCount: m.messageCount,
+        reactionsPerMsg: Number((m.reactionsReceived / Math.max(1, m.messageCount)).toFixed(2)),
+        topEmoji: topReaction,
+      };
+    });
 
   serverFinal.dynamicDuos = Array.from(pairInteractions.values())
     .sort((a, b) => b.total - a.total)

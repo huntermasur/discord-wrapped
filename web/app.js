@@ -449,6 +449,66 @@
       </div>`;
     });
 
+    // 8b. Most Overall Reacts Leaderboard (Server Mode)
+    if (isServer && data.reactionLeaderboard && data.reactionLeaderboard.length > 0) {
+      slides.push(() => {
+        const list = data.reactionLeaderboard;
+        const medals = ['🥇', '🥈', '🥉'];
+        const top3 = list.slice(0, 3);
+        const rest = list.slice(3, 15);
+        const renderEmojiChip = (em) =>
+          !em
+            ? ''
+            : em.isCustom && em.url
+            ? `<img src="${esc(em.url)}" alt="${esc(em.name)}" title="${esc(em.name)}" />`
+            : `<span>${esc(em.name)}</span>`;
+
+        return `<div class="story-slide">
+          <div class="slide-kicker">REACTION LEADERBOARD</div>
+          <h2 class="slide-title">🔥 Most Reacted Members</h2>
+          <p class="slide-subtitle">The people who got the most overall reactions across the server. Click anyone to inspect their Wrapped!</p>
+          <div class="react-podium">
+            ${top3
+              .map(
+                (m, i) => `<div class="podium-card rank-${i + 1}" data-jump-member="${esc(m.id)}">
+                  <div class="podium-medal">${medals[i]}</div>
+                  <img class="podium-avatar" src="${esc(m.avatar)}" alt="" />
+                  <div class="podium-name">${esc(m.displayName)}</div>
+                  <div class="podium-count">${fmtNum(m.reactionsReceived)}</div>
+                  <div class="podium-sub">
+                    <span>${m.share}% of reacts • ${m.reactionsPerMsg}/msg</span>
+                    ${m.topEmoji ? renderEmojiChip(m.topEmoji) : ''}
+                  </div>
+                </div>`
+              )
+              .join('')}
+          </div>
+          ${
+            rest.length > 0
+              ? `<div class="react-list-compact">
+                  ${rest
+                    .map(
+                      (m) => `<div class="react-row" data-jump-member="${esc(m.id)}">
+                        <div class="react-row-left">
+                          <span class="rank-num">#${m.rank}</span>
+                          <img src="${esc(m.avatar)}" alt="" />
+                          <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.displayName)}</strong>
+                        </div>
+                        <div class="react-row-right">
+                          ${m.topEmoji ? `<span class="rx-pill">${renderEmojiChip(m.topEmoji)}</span>` : ''}
+                          <span style="color:var(--text-muted);font-size:0.75rem;">${m.reactionsPerMsg}/msg</span>
+                          <strong style="color:var(--gold);min-width:62px;text-align:right;">${fmtNum(m.reactionsReceived)}</strong>
+                        </div>
+                      </div>`
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+        </div>`;
+      });
+    }
+
     // 9. Emoji & Vocabulary Culture
     slides.push(() => `<div class="story-slide">
       <div class="slide-kicker">EMOJI & VOCABULARY</div>
@@ -721,7 +781,36 @@
                   </tbody>
                 </table>
               </div>
-            </div>`
+            </div>
+
+            ${
+              data.reactionLeaderboard && data.reactionLeaderboard.length > 0
+                ? `<div class="dash-section">
+                    <div class="dash-section-head"><h2>🔥 Most Reacted Members</h2><span style="font-size:0.8rem;color:var(--text-muted);">Ranked by total overall reactions received</span></div>
+                    <div style="overflow-x:auto;">
+                      <table class="leaderboard-table">
+                        <thead>
+                          <tr><th>#</th><th>Member</th><th>Total Reacts</th><th>Share</th><th>Reacts / Msg</th><th>Top React Received</th></tr>
+                        </thead>
+                        <tbody>
+                          ${data.reactionLeaderboard
+                            .map(
+                              (m) => `<tr class="leaderboard-row" data-jump-member="${esc(m.id)}">
+                                <td><strong>${m.rank}</strong></td>
+                                <td><div style="display:flex;align-items:center;gap:8px;"><img class="mini-avatar" style="width:26px;height:26px;" src="${esc(m.avatar)}" alt="" /><strong>${esc(m.displayName)}</strong></div></td>
+                                <td><strong style="color:var(--gold);">${fmtNum(m.reactionsReceived)}</strong></td>
+                                <td>${m.share}%</td>
+                                <td>${m.reactionsPerMsg}</td>
+                                <td>${m.topEmoji ? `<span class="rx-pill">${m.topEmoji.isCustom && m.topEmoji.url ? `<img src="${esc(m.topEmoji.url)}" alt="" />` : esc(m.topEmoji.name)} ${fmtNum(m.topEmoji.count)}</span>` : '—'}</td>
+                              </tr>`
+                            )
+                            .join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>`
+                : ''
+            }`
           : `<div class="dash-section">
               <div class="archetype-spotlight">
                 <div class="archetype-badge">${data.archetype.badge}</div>
