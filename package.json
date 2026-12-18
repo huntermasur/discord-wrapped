@@ -11,7 +11,8 @@
     "fetch": "node src/cli.js fetch",
     "build": "node src/cli.js build",
     "demo": "node src/cli.js demo",
-    "serve": "node src/cli.js serve"
+    "serve": "node src/cli.js serve",
+    "publish-site": "node -e \"const fs=require('fs');fs.mkdirSync('site',{recursive:true});fs.copyFileSync('output/index.html','site/index.html');console.log('Ready to push: site/index.html updated!');\""
   },
   "engines": {
     "node": ">=18.0.0"
